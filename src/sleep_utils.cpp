@@ -23,6 +23,7 @@
 
 extern uint32_t         lastGPSTime;
 extern bool             gpsIsActive;
+extern bool             disableGPS;
 
 bool gpsShouldSleep     = false;
 
@@ -43,6 +44,7 @@ namespace SLEEP_Utils {
 
     void gpsWakeUp() {
         #ifdef HAS_GPS_CTRL
+            if (disableGPS) return;
             if (!gpsIsActive) {
                 POWER_Utils::activateGPS();
                 gpsShouldSleep = false;
